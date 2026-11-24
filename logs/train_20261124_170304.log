@@ -1,0 +1,9 @@
+2026-11-24 17:03:04,404 - INFO - --------------------------------
+2026-11-24 17:03:04,409 - INFO - Starting single model training run
+2026-11-24 17:03:04,409 - INFO - Log file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\logs\train_20261124_170304.log
+2026-11-24 17:03:04,549 - INFO - starting training loop
+2026-11-24 17:03:04,549 - INFO - Epoch [1/3]
+2026-11-24 17:03:19,654 - INFO - Epoch [2/3]
+2026-11-24 17:03:35,587 - INFO - Epoch [3/3]
+2026-11-24 17:03:54,083 - INFO - finished training loop
+2026-11-24 17:03:57,604 - INFO - wrote 101 frame pairs to C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\single_model_run\reconstructions\encoder_layers=5_learning_rate=0.001_batch_part=0.25

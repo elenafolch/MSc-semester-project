@@ -38,8 +38,8 @@ idxs = np.arange(0, N)
 np.random.shuffle(idxs)
 
 train_idxs = idxs[:n_training]
-validation_idxs = idxs[n_training:n_training + (N-n_training)//2]
-test_idxs = idxs[n_training+(N-n_training)//2:]
+validation_idxs = idxs[n_training : n_training + (N-n_training)//2]
+test_idxs = idxs[n_training+(N-n_training)//2 :]
 
 
 train_dataset = Subset(dataset, train_idxs)
@@ -52,11 +52,17 @@ test_loader = DataLoader(test_dataset, batch_size=1, shuffle=False)
 loss = nn.L1Loss()
 models = []
 loss_conf = np.zeros((n_combinations, training_epochs))
+out_root = Path("/home/ipa/quanz/user_accounts/efolch/semproj/code/training_output")
+
 
 with open("hyperparameter_grid.json", "r") as file:
     hyperparams = json.load(file)
 
 for j, indices in enumerate(random_gridsearch_indices):
+    val_dir = out_root / "validation_progress" / f"validation_images_model{j}"
+    if not val_dir.is_dir():
+                val_dir.mkdir(parents=True)
+
     conf_signature, lr, batch_part, enc = give_configuration(indices=indices, parameter_grid=hyperparams)
 
     print(f"training with configuration {j}: {conf_signature[0]}")
@@ -115,12 +121,19 @@ for j, indices in enumerate(random_gridsearch_indices):
         with torch.no_grad():
              
             for val_data in validation_loader:
-                val_img, _, _, _= val_data
+                val_img, opd, tip, tilt = val_data
                 val_reconstructed, _, _, _ = model(val_img)
                 validation_loss.append(loss(val_reconstructed, val_img))
 
         validation_loss_per_epoch.append(np.mean(validation_loss))
 
+        hdr = fits.Header()
+        hdr["OPD"] = float(opd.detach().numpy()[0])
+        hdr["TIP"] = float(tip.detach().numpy()[0])
+        hdr["TILT"] = float(tilt.detach().numpy()[0])
+        hdr["epoch"] = int(epoch)
+        fits.writeto(filename=val_dir / f"validation_image_after_epoch_{epoch}.fits",data= val_reconstructed.detach().numpy()[0][0],header=hdr, overwrite=True)
+            
         if epoch >=1:
             if validation_loss_per_epoch[epoch] > validation_loss_per_epoch[epoch-1]:
                 epochs_w_no_improvement += 1
@@ -134,18 +147,20 @@ for j, indices in enumerate(random_gridsearch_indices):
     models.append(best_model) 
     loss_conf[j, :] = np.array(loss_per_epoch)
 
-out_root = Path("/home/ipa/quanz/user_accounts/efolch/semproj/code/reconstructions_tip_tilt_6confs_100ep")
-#out_root = Path(r"C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project")
 
 subset = test_loader.dataset
 
-for idxs, model in zip(random_gridsearch_indices, models):
+for l, (idxs, model) in enumerate(zip(random_gridsearch_indices, models)):
 
     conf_signature, _, _, _ = give_configuration(indices=idxs, parameter_grid=hyperparams)
     model.eval()
-    conf_dir = out_root / "_".join(str(x) for x in conf_signature)
+    conf_dir = out_root / "reconstructions" / "_".join(str(x) for x in conf_signature)
     if not conf_dir.is_dir():
         conf_dir.mkdir(parents=True)
+    loss_dir = out_root / "loss_curves" 
+    if not loss_dir.is_dir():
+            loss_dir.mkdir(parents=True)
+    np.save(loss_dir/f"loss_per_epoch_model_{l}", loss_conf[l, :])
 
     with torch.no_grad():
         for i, test_data in enumerate(subset):
@@ -164,3 +179,4 @@ for idxs, model in zip(random_gridsearch_indices, models):
             fits.writeto(conf_dir / f"{src.stem}_reconstructed.fits", reconstructed.detach().numpy()[0], hdr, overwrite=True)
 
     print(f"wrote {len(subset)} frame pairs to {conf_dir}")
+
