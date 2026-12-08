@@ -16,7 +16,7 @@ from datetime import datetime
 
 
 class modelo(nn.Module):
-    def __init__(self, in_channels, in_height, encoder_layers, layer_channels, bottleneck_channels):  #(1, 60, 60)
+    def __init__(self, in_channels, in_height, encoder_layers, layer_channels):  #(1, 60, 60)
             super().__init__()
             if encoder_layers > 5 or encoder_layers < 1 or type(encoder_layers)!=int:
                     raise ValueError(f'encoder_layers must be an integer in [1, 5]')
@@ -40,6 +40,7 @@ class modelo(nn.Module):
                   input_maps = layer_channels[i]
                   height = int((height + 2*padding - dilation * (kernel_size - 1) - 1)/stride + 1)
 
+            bottleneck_channels = 2*layer_channels[-1]
             self.bottleneck = nn.Sequential(nn.Conv2d(input_maps, bottleneck_channels, kernel_size=kernel_size, padding=padding, stride=stride), 
                                                   nn.ReLU())
             

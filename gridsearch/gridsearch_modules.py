@@ -81,8 +81,7 @@ def run_job(job_id, params, config):
     # set up the model
     torch.manual_seed(0)
     model = modelo(in_channels=1, in_height=60, encoder_layers=params["encoder_layers"], 
-                   layer_channels=params["layer_channels"], 
-                   bottleneck_channels=params["bottleneck_channels"]).to(device)
+                   layer_channels=params["layer_channels"]).to(device)
     
     layer_lrs = {"e0": params["e0_learning_rates"], "output": params["output_learning_rates"]}
     groups = [{'params': module.parameters(), 'lr': float(layer_lrs.get(name, params["learning_rates"]))}
