@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 
 # let Python find modules
-sys.path.insert(0, r"C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\gridsearch")
+sys.path.insert(0, "/home/ipa/quanz/user_accounts/efolch/semproj/code/gridsearch")
 from gridsearchable_model import FizeauDataset, modelo
 from diagnostic_modules import snapshot_weights, update_to_weight_ratios, update_ratio_verdict, plot_update_ratios
 

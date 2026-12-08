@@ -1,7 +1,7 @@
 from pathlib import Path
 import time
 from gridsearch_modules import read_config, submit_jobs, collect
-CONFIG_PATH = Path(r"C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\gridsearch\config"
+CONFIG_PATH = Path("/home/ipa/quanz/user_accounts/efolch/semproj/code/gridsearch/config"
 ".json")
 
 
