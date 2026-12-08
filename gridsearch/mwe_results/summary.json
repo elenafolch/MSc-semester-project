@@ -1,0 +1,38 @@
+[
+  {
+    "job_id": 0,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.25,
+    "epochs": 5,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3080181,
+    "final_train_loss": 0.09702392667531967,
+    "test_loss": 0.09827757292647951
+  },
+  {
+    "job_id": 1,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.25,
+    "epochs": 5,
+    "encoder_layers": 4,
+    "layer_channels": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "n_params": 625269,
+    "final_train_loss": 0.12719565629959106,
+    "test_loss": 0.12441159681100206
+  }
+]
