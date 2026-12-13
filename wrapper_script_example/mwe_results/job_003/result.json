@@ -1,0 +1,13 @@
+{
+  "job_id": 3,
+  "learning_rate": 0.001,
+  "batch_size": 32,
+  "epochs": 5,
+  "layer_channels": [
+    30,
+    60
+  ],
+  "n_params": 45871,
+  "final_train_loss": 0.040891461074352264,
+  "test_loss": 0.04056362892241822
+}

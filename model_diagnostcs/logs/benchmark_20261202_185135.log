@@ -1,0 +1,39 @@
+2026-12-02 18:51:35,717 - INFO - --------------------------------
+2026-12-02 18:51:35,717 - INFO - Starting autoencoder benchmarking run
+2026-12-02 18:51:35,717 - INFO - Log file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\logs\benchmark_20261202_185135.log
+2026-12-02 18:51:35,718 - INFO - Python 3.13.5, torch 2.14.0+cu126, numpy 2.5.4
+2026-12-02 18:51:35,718 - INFO - Reading config file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\benchmarking_config.ini
+2026-12-02 18:51:35,720 - INFO - Config:
+2026-12-02 18:51:35,739 - INFO -   [data]
+2026-12-02 18:51:35,740 - INFO -     - input_dir: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\simulated_images_varied_OPD_1000
+2026-12-02 18:51:35,740 - INFO -     - output_dir: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\reconstructions
+2026-12-02 18:51:35,740 - INFO -     - fyi_plot_dir: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\plots
+2026-12-02 18:51:35,740 - INFO -     - N: 966
+2026-12-02 18:51:35,740 - INFO -     - training_frac: 0.8
+2026-12-02 18:51:35,741 - INFO -     - log_scaling: True
+2026-12-02 18:51:35,741 - INFO -   [training]
+2026-12-02 18:51:35,741 - INFO -     - learning_rates: [0.001]
+2026-12-02 18:51:35,741 - INFO -     - batch_size: 200
+2026-12-02 18:51:35,741 - INFO -     - training_epochs: 100
+2026-12-02 18:51:35,741 - INFO -     - optimizer: AdamW
+2026-12-02 18:51:35,742 - INFO -     - weight_decay: 0.01
+2026-12-02 18:51:35,742 - INFO -     - loss: L1
+2026-12-02 18:51:35,742 - INFO -     - device: auto
+2026-12-02 18:51:35,742 - INFO -   [model]
+2026-12-02 18:51:35,742 - INFO -     - in_channels: 1
+2026-12-02 18:51:35,742 - INFO -     - encoder_channels: [16, 32, 64, 128]
+2026-12-02 18:51:35,742 - INFO -     - decoder_channels: [170, 114, 57, 24]
+2026-12-02 18:51:35,742 - INFO -     - bottleneck_channels: 256
+2026-12-02 18:51:35,743 - INFO -   [diagnostics]
+2026-12-02 18:51:35,743 - INFO -     - update_ratio: True
+2026-12-02 18:51:35,743 - INFO -     - activation_rank: False
+2026-12-02 18:51:35,743 - INFO -     - residual_spectrum: True
+2026-12-02 18:51:35,743 - INFO - Derived values:
+2026-12-02 18:51:35,743 - INFO -   - n_training: 772
+2026-12-02 18:51:35,744 - INFO -   - n_test: 194
+2026-12-02 18:51:35,744 - INFO -   - device in use: cpu
+2026-12-02 18:51:35,744 - INFO - Finished reading in the config values.
+2026-12-02 18:51:35,761 - INFO - Found 966 FITS frames in C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\simulated_images_varied_OPD_1000
+2026-12-02 18:51:35,761 - INFO - Training on 772 frames, testing on 194 frames
+2026-12-02 18:51:35,762 - INFO - Test frame indices: [0, 6, 7, 10, 11, 13, 16, 19, 35, 44, 45, 52, 53, 58, 60, 67, 74, 82, 84, 85, 92, 93, 94, 99, 106, 116, 117, 122, 123, 128, 136, 138, 148, 149, 155, 157, 158, 159, 160, 171, 176, 177, 181, 187, 188, 214, 218, 226, 227, 232, 234, 238, 254, 262, 264, 265, 288, 293, 295, 298, 308, 309, 310, 318, 326, 327, 338, 344, 346, 347, 351, 363, 366, 372, 373, 388, 394, 412, 413, 419, 421, 431, 433, 445, 446, 454, 458, 460, 461, 468, 473, 485, 489, 490, 501, 502, 509, 513, 514, 516, 518, 523, 525, 527, 536, 537, 538, 544, 548, 549, 555, 559, 560, 563, 564, 587, 588, 591, 599, 616, 620, 625, 632, 636, 638, 647, 649, 664, 668, 669, 672, 680, 682, 683, 688, 690, 702, 708, 716, 719, 720, 738, 739, 740, 742, 744, 752, 754, 757, 762, 764, 771, 773, 781, 788, 791, 796, 799, 800, 803, 807, 808, 817, 819, 824, 825, 830, 833, 835, 837, 839, 844, 850, 854, 869, 870, 875, 877, 881, 882, 885, 887, 897, 901, 905, 914, 919, 927, 938, 948, 953, 958, 964, 965]
+2026-12-02 18:51:35,772 - INFO - Example frame shape: (60, 60), value range after scaling: [0.000, 1.000]

@@ -1,0 +1,34 @@
+2026-12-02 17:05:16,439 - INFO - --------------------------------
+2026-12-02 17:05:16,446 - INFO - Starting autoencoder benchmarking run
+2026-12-02 17:05:16,450 - INFO - Log file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\logs\benchmark_20261202_170516.log
+2026-12-02 17:05:16,451 - INFO - Python 3.13.5, torch 2.14.0+cu126, numpy 2.5.4
+2026-12-02 17:05:16,451 - INFO - Reading config file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\benchmarking_config.ini
+2026-12-02 17:05:16,457 - INFO - Config:
+2026-12-02 17:05:16,458 - INFO -   [data]
+2026-12-02 17:05:16,458 - INFO -     - input_dir: "C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\simulated_images_varied_OPD_1000"
+2026-12-02 17:05:16,458 - INFO -     - output_dir: "C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\reconstructions"
+2026-12-02 17:05:16,460 - INFO -     - fyi_plot_dir: "C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\plots"
+2026-12-02 17:05:16,460 - INFO -     - N: 100
+2026-12-02 17:05:16,460 - INFO -     - training_frac: 0.8
+2026-12-02 17:05:16,460 - INFO -     - log_scaling: True
+2026-12-02 17:05:16,461 - INFO -   [training]
+2026-12-02 17:05:16,461 - INFO -     - learning_rates: [0.01]
+2026-12-02 17:05:16,461 - INFO -     - batch_size: 20
+2026-12-02 17:05:16,462 - INFO -     - training_epochs: 10
+2026-12-02 17:05:16,463 - INFO -     - optimizer: AdamW
+2026-12-02 17:05:16,463 - INFO -     - weight_decay: 0.01
+2026-12-02 17:05:16,463 - INFO -     - loss: L1
+2026-12-02 17:05:16,463 - INFO -     - device: auto
+2026-12-02 17:05:16,464 - INFO -   [model]
+2026-12-02 17:05:16,465 - INFO -     - in_channels: 1
+2026-12-02 17:05:16,465 - INFO -     - encoder_channels: [32, 64, 128, 256]
+2026-12-02 17:05:16,465 - INFO -     - bottleneck_channels: 512
+2026-12-02 17:05:16,466 - INFO -   [diagnostics]
+2026-12-02 17:05:16,466 - INFO -     - update_ratio: False
+2026-12-02 17:05:16,466 - INFO -     - activation_rank: False
+2026-12-02 17:05:16,466 - INFO -     - residual_spectrum: True
+2026-12-02 17:05:16,466 - INFO - Derived values:
+2026-12-02 17:05:16,467 - INFO -   - n_training: 80
+2026-12-02 17:05:16,467 - INFO -   - n_test: 20
+2026-12-02 17:05:16,467 - INFO -   - device in use: cpu
+2026-12-02 17:05:16,468 - INFO - Finished reading in the config values.

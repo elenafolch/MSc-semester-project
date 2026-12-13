@@ -1,0 +1,43 @@
+2026-12-02 19:08:38,797 - INFO - --------------------------------
+2026-12-02 19:08:38,799 - INFO - Starting autoencoder benchmarking run
+2026-12-02 19:08:38,799 - INFO - Log file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\logs\benchmark_20261202_190838.log
+2026-12-02 19:08:38,800 - INFO - Python 3.13.5, torch 2.14.0+cu126, numpy 2.5.4
+2026-12-02 19:08:38,800 - INFO - Reading config file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\benchmarking_config.ini
+2026-12-02 19:08:38,802 - INFO - Config:
+2026-12-02 19:08:38,802 - INFO -   [data]
+2026-12-02 19:08:38,802 - INFO -     - input_dir: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\simulated_images_varied_OPD_1000
+2026-12-02 19:08:38,802 - INFO -     - output_dir: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\reconstructions
+2026-12-02 19:08:38,803 - INFO -     - fyi_plot_dir: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\plots
+2026-12-02 19:08:38,803 - INFO -     - N: 966
+2026-12-02 19:08:38,803 - INFO -     - training_frac: 0.8
+2026-12-02 19:08:38,803 - INFO -     - log_scaling: True
+2026-12-02 19:08:38,803 - INFO -   [training]
+2026-12-02 19:08:38,803 - INFO -     - learning_rates: [0.001]
+2026-12-02 19:08:38,804 - INFO -     - batch_size: 200
+2026-12-02 19:08:38,804 - INFO -     - training_epochs: 100
+2026-12-02 19:08:38,804 - INFO -     - optimizer: AdamW
+2026-12-02 19:08:38,804 - INFO -     - weight_decay: 0.01
+2026-12-02 19:08:38,805 - INFO -     - loss: L1
+2026-12-02 19:08:38,805 - INFO -     - device: auto
+2026-12-02 19:08:38,805 - INFO -   [model]
+2026-12-02 19:08:38,805 - INFO -     - in_channels: 1
+2026-12-02 19:08:38,806 - INFO -     - encoder_channels: [16, 32, 64, 128]
+2026-12-02 19:08:38,806 - INFO -     - decoder_channels: [170, 114, 57, 24]
+2026-12-02 19:08:38,806 - INFO -     - bottleneck_channels: 256
+2026-12-02 19:08:38,806 - INFO -   [diagnostics]
+2026-12-02 19:08:38,806 - INFO -     - update_ratio: True
+2026-12-02 19:08:38,806 - INFO -     - activation_rank: False
+2026-12-02 19:08:38,807 - INFO -     - residual_spectrum: True
+2026-12-02 19:08:38,809 - INFO - Derived values:
+2026-12-02 19:08:38,809 - INFO -   - n_training: 772
+2026-12-02 19:08:38,809 - INFO -   - n_test: 194
+2026-12-02 19:08:38,809 - INFO -   - device in use: cpu
+2026-12-02 19:08:38,810 - INFO - Finished reading in the config values.
+2026-12-02 19:08:38,822 - INFO - Found 966 FITS frames in C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\simulated_images_varied_OPD_1000
+2026-12-02 19:08:38,822 - INFO - Training on 772 frames, testing on 194 frames
+2026-12-02 19:08:38,822 - INFO - Test frame indices: [8, 9, 10, 14, 20, 22, 35, 47, 49, 64, 66, 70, 75, 88, 93, 95, 102, 104, 108, 110, 111, 116, 118, 128, 130, 133, 149, 154, 161, 165, 169, 170, 182, 184, 201, 206, 212, 214, 216, 223, 229, 236, 237, 246, 249, 250, 267, 284, 296, 309, 312, 314, 325, 327, 332, 335, 338, 347, 354, 357, 361, 368, 369, 374, 381, 385, 387, 389, 390, 391, 396, 400, 410, 414, 419, 435, 446, 449, 468, 477, 480, 483, 485, 494, 495, 496, 500, 506, 511, 519, 521, 537, 539, 543, 545, 546, 548, 549, 551, 557, 560, 562, 563, 564, 567, 570, 575, 576, 577, 578, 587, 590, 591, 592, 595, 602, 607, 609, 644, 648, 653, 665, 666, 668, 671, 676, 679, 680, 684, 685, 687, 689, 690, 694, 695, 696, 716, 717, 723, 735, 747, 749, 754, 763, 764, 780, 784, 789, 790, 798, 801, 804, 805, 812, 816, 817, 819, 821, 825, 837, 838, 840, 843, 844, 848, 852, 855, 857, 858, 859, 866, 867, 868, 869, 882, 885, 886, 887, 889, 890, 891, 898, 899, 901, 908, 915, 916, 925, 938, 950, 951, 952, 954, 956]
+2026-12-02 19:08:38,831 - INFO - Example frame shape: (60, 60), value range after scaling: [0.000, 1.000]
+2026-12-02 19:08:38,848 - INFO - ================ MODEL ARCHITECTURE ================
+2026-12-02 19:08:38,849 - INFO - Model class: modules_autoencoder.autoenc
+2026-12-02 19:08:38,849 - INFO - Summary: convolutional autoencoder (no skip connections)
+2026-12-02 19:08:38,849 - INFO -   - Encoder: 4 blocks of [Conv2d(k=3, stride=2, pad=1) + ReLU], channels 1 -> 16 -> 32 -> 64 -> 128; each block halves the image size

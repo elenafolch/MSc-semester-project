@@ -1,0 +1,215 @@
+2026-12-02 17:11:50,394 - INFO - --------------------------------
+2026-12-02 17:11:50,398 - INFO - Starting autoencoder benchmarking run
+2026-12-02 17:11:50,400 - INFO - Log file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\logs\benchmark_20261202_171150.log
+2026-12-02 17:11:50,402 - INFO - Python 3.13.5, torch 2.14.0+cu126, numpy 2.5.4
+2026-12-02 17:11:50,402 - INFO - Reading config file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\benchmarking_config.ini
+2026-12-02 17:11:50,405 - INFO - Config:
+2026-12-02 17:11:50,415 - INFO -   [data]
+2026-12-02 17:11:50,416 - INFO -     - input_dir: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\simulated_images_varied_OPD_1000
+2026-12-02 17:11:50,417 - INFO -     - output_dir: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\reconstructions
+2026-12-02 17:11:50,417 - INFO -     - fyi_plot_dir: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\plots
+2026-12-02 17:11:50,418 - INFO -     - N: 966
+2026-12-02 17:11:50,418 - INFO -     - training_frac: 0.8
+2026-12-02 17:11:50,419 - INFO -     - log_scaling: True
+2026-12-02 17:11:50,419 - INFO -   [training]
+2026-12-02 17:11:50,419 - INFO -     - learning_rates: [0.001]
+2026-12-02 17:11:50,419 - INFO -     - batch_size: 200
+2026-12-02 17:11:50,419 - INFO -     - training_epochs: 100
+2026-12-02 17:11:50,420 - INFO -     - optimizer: AdamW
+2026-12-02 17:11:50,420 - INFO -     - weight_decay: 0.01
+2026-12-02 17:11:50,420 - INFO -     - loss: L1
+2026-12-02 17:11:50,420 - INFO -     - device: auto
+2026-12-02 17:11:50,420 - INFO -   [model]
+2026-12-02 17:11:50,420 - INFO -     - in_channels: 1
+2026-12-02 17:11:50,421 - INFO -     - encoder_channels: [32, 64, 128, 256]
+2026-12-02 17:11:50,421 - INFO -     - bottleneck_channels: 512
+2026-12-02 17:11:50,421 - INFO -   [diagnostics]
+2026-12-02 17:11:50,421 - INFO -     - update_ratio: False
+2026-12-02 17:11:50,421 - INFO -     - activation_rank: False
+2026-12-02 17:11:50,421 - INFO -     - residual_spectrum: True
+2026-12-02 17:11:50,422 - INFO - Derived values:
+2026-12-02 17:11:50,422 - INFO -   - n_training: 772
+2026-12-02 17:11:50,422 - INFO -   - n_test: 194
+2026-12-02 17:11:50,422 - INFO -   - device in use: cpu
+2026-12-02 17:11:50,422 - INFO - Finished reading in the config values.
+2026-12-02 17:11:50,429 - INFO - Found 966 FITS frames in C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\simulated_images_varied_OPD_1000
+2026-12-02 17:11:50,429 - INFO - Training on 772 frames, testing on 194 frames
+2026-12-02 17:11:50,429 - INFO - Test frame indices: [0, 1, 6, 14, 20, 23, 25, 28, 29, 44, 45, 52, 55, 56, 65, 72, 75, 79, 81, 93, 97, 107, 109, 110, 112, 115, 117, 118, 122, 126, 128, 139, 141, 147, 150, 156, 163, 167, 170, 178, 193, 194, 195, 203, 204, 209, 214, 215, 216, 217, 219, 220, 240, 249, 255, 260, 266, 268, 276, 279, 280, 291, 297, 304, 306, 312, 315, 316, 317, 319, 320, 325, 326, 327, 329, 330, 345, 350, 354, 358, 362, 375, 378, 382, 391, 394, 406, 413, 414, 417, 418, 421, 422, 429, 431, 433, 451, 452, 458, 460, 466, 482, 484, 492, 494, 496, 513, 515, 519, 520, 531, 532, 533, 538, 557, 558, 562, 568, 570, 571, 577, 580, 599, 605, 610, 617, 620, 625, 626, 630, 631, 634, 637, 638, 639, 641, 651, 658, 674, 678, 685, 692, 694, 695, 706, 708, 719, 720, 722, 724, 756, 757, 761, 762, 763, 764, 771, 772, 785, 789, 790, 796, 802, 803, 808, 811, 822, 826, 835, 836, 840, 844, 846, 850, 855, 859, 862, 863, 876, 888, 893, 894, 896, 903, 904, 906, 911, 920, 925, 926, 950, 951, 958, 961]
+2026-12-02 17:11:50,439 - INFO - Example frame shape: (60, 60), value range after scaling: [0.000, 1.000]
+2026-12-02 17:11:50,464 - INFO - ================ MODEL ARCHITECTURE ================
+2026-12-02 17:11:50,464 - INFO - Model class: modules_autoencoder.autoenc
+2026-12-02 17:11:50,465 - INFO - Summary: convolutional autoencoder (no skip connections)
+2026-12-02 17:11:50,465 - INFO -   - Encoder: 4 blocks of [Conv2d(k=3, stride=2, pad=1) + ReLU], channels 1 -> 32 -> 64 -> 128 -> 256; each block halves the image size
+2026-12-02 17:11:50,465 - INFO -   - Bottleneck (latent): [Conv2d(k=3, stride=2, pad=1) + ReLU], channels 256 -> 512
+2026-12-02 17:11:50,465 - INFO -   - Decoder: 4 blocks of [ConvTranspose2d(k=3, stride=2, pad=1, out_pad=1) + ReLU], channels 512 -> 256 -> 128 -> 64 -> 32; each block doubles the image size
+2026-12-02 17:11:50,465 - INFO -   - Output: ConvTranspose2d(32 -> 1, k=3, stride=2, pad=3, out_pad=1) + Sigmoid, so outputs lie in [0, 1]
+2026-12-02 17:11:50,465 - INFO - PyTorch module tree:
+2026-12-02 17:11:50,466 - INFO -   autoenc(
+2026-12-02 17:11:50,466 - INFO -     (conv1): ConvBlock(
+2026-12-02 17:11:50,466 - INFO -       (conv): Conv2d(1, 32, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+2026-12-02 17:11:50,466 - INFO -     )
+2026-12-02 17:11:50,466 - INFO -     (conv2): ConvBlock(
+2026-12-02 17:11:50,466 - INFO -       (conv): Conv2d(32, 64, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+2026-12-02 17:11:50,468 - INFO -     )
+2026-12-02 17:11:50,468 - INFO -     (conv3): ConvBlock(
+2026-12-02 17:11:50,468 - INFO -       (conv): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+2026-12-02 17:11:50,468 - INFO -     )
+2026-12-02 17:11:50,469 - INFO -     (conv4): ConvBlock(
+2026-12-02 17:11:50,469 - INFO -       (conv): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+2026-12-02 17:11:50,470 - INFO -     )
+2026-12-02 17:11:50,470 - INFO -     (bottleneck): ConvBlock(
+2026-12-02 17:11:50,470 - INFO -       (conv): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+2026-12-02 17:11:50,471 - INFO -     )
+2026-12-02 17:11:50,471 - INFO -     (convT1): ConvTBlock(
+2026-12-02 17:11:50,471 - INFO -       (convT): ConvTranspose2d(512, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1))
+2026-12-02 17:11:50,472 - INFO -     )
+2026-12-02 17:11:50,472 - INFO -     (convT2): ConvTBlock(
+2026-12-02 17:11:50,472 - INFO -       (convT): ConvTranspose2d(256, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1))
+2026-12-02 17:11:50,472 - INFO -     )
+2026-12-02 17:11:50,472 - INFO -     (convT3): ConvTBlock(
+2026-12-02 17:11:50,472 - INFO -       (convT): ConvTranspose2d(128, 64, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1))
+2026-12-02 17:11:50,472 - INFO -     )
+2026-12-02 17:11:50,472 - INFO -     (convT4): ConvTBlock(
+2026-12-02 17:11:50,473 - INFO -       (convT): ConvTranspose2d(64, 32, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1))
+2026-12-02 17:11:50,473 - INFO -     )
+2026-12-02 17:11:50,473 - INFO -     (output): ConvTranspose2d(32, 1, kernel_size=(3, 3), stride=(2, 2), padding=(3, 3), output_padding=(1, 1))
+2026-12-02 17:11:50,473 - INFO -   )
+2026-12-02 17:11:50,486 - INFO - Layer-by-layer shapes (batch, channels, height, width):
+2026-12-02 17:11:50,486 - INFO -   layer        type             output shape                 params
+2026-12-02 17:11:50,487 - INFO -   input        -                (1, 1, 60, 60)                    -
+2026-12-02 17:11:50,487 - INFO -   conv1        ConvBlock        (1, 32, 30, 30)                 320
+2026-12-02 17:11:50,487 - INFO -   conv2        ConvBlock        (1, 64, 15, 15)              18,496
+2026-12-02 17:11:50,488 - INFO -   conv3        ConvBlock        (1, 128, 8, 8)               73,856
+2026-12-02 17:11:50,488 - INFO -   conv4        ConvBlock        (1, 256, 4, 4)              295,168
+2026-12-02 17:11:50,488 - INFO -   bottleneck   ConvBlock        (1, 512, 2, 2)            1,180,160
+2026-12-02 17:11:50,488 - INFO -   convT1       ConvTBlock       (1, 256, 4, 4)            1,179,904
+2026-12-02 17:11:50,488 - INFO -   convT2       ConvTBlock       (1, 128, 8, 8)              295,040
+2026-12-02 17:11:50,489 - INFO -   convT3       ConvTBlock       (1, 64, 16, 16)              73,792
+2026-12-02 17:11:50,489 - INFO -   convT4       ConvTBlock       (1, 32, 32, 32)              18,464
+2026-12-02 17:11:50,489 - INFO -   output       ConvTranspose2d  (1, 1, 60, 60)                  289
+2026-12-02 17:11:50,489 - INFO -   (the "output" layer shape is before the final Sigmoid)
+2026-12-02 17:11:50,489 - INFO - Latent representation shape: (1, 512, 2, 2) (2,048 values per image, vs 3,600 input pixels)
+2026-12-02 17:11:50,490 - INFO - Reconstruction shape: (1, 1, 60, 60)
+2026-12-02 17:11:50,490 - INFO - Total parameters: 3,135,489 (trainable: 3,135,489)
+2026-12-02 17:11:50,490 - INFO - ====================================================
+2026-12-02 17:11:50,846 - INFO - Saved FYI architecture diagram to C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\plots\autoencoder_architecture.png
+2026-12-02 17:11:50,846 - INFO - Loss: L1 (mean absolute error)
+2026-12-02 17:11:50,846 - INFO - Optimizer: AdamW (weight_decay=0.01)
+2026-12-02 17:11:50,846 - INFO - Finished setup; starting training.
+2026-12-02 17:11:50,847 - INFO - --------------------------------
+2026-12-02 17:11:50,847 - INFO - Training with learning rate 1e-03 (1/1)
+2026-12-02 17:11:54,989 - INFO -   lr=1e-03 | epoch [1/100] | mean L1 loss: 0.151850
+2026-12-02 17:11:58,701 - INFO -   lr=1e-03 | epoch [2/100] | mean L1 loss: 0.120921
+2026-12-02 17:12:02,442 - INFO -   lr=1e-03 | epoch [3/100] | mean L1 loss: 0.095260
+2026-12-02 17:12:06,623 - INFO -   lr=1e-03 | epoch [4/100] | mean L1 loss: 0.087616
+2026-12-02 17:12:09,777 - INFO -   lr=1e-03 | epoch [5/100] | mean L1 loss: 0.084061
+2026-12-02 17:12:13,985 - INFO -   lr=1e-03 | epoch [6/100] | mean L1 loss: 0.082015
+2026-12-02 17:12:18,152 - INFO -   lr=1e-03 | epoch [7/100] | mean L1 loss: 0.079178
+2026-12-02 17:12:21,847 - INFO -   lr=1e-03 | epoch [8/100] | mean L1 loss: 0.077261
+2026-12-02 17:12:25,673 - INFO -   lr=1e-03 | epoch [9/100] | mean L1 loss: 0.075024
+2026-12-02 17:12:29,936 - INFO -   lr=1e-03 | epoch [10/100] | mean L1 loss: 0.072696
+2026-12-02 17:12:34,200 - INFO -   lr=1e-03 | epoch [11/100] | mean L1 loss: 0.070337
+2026-12-02 17:12:37,658 - INFO -   lr=1e-03 | epoch [12/100] | mean L1 loss: 0.068110
+2026-12-02 17:12:41,613 - INFO -   lr=1e-03 | epoch [13/100] | mean L1 loss: 0.065966
+2026-12-02 17:12:45,314 - INFO -   lr=1e-03 | epoch [14/100] | mean L1 loss: 0.065678
+2026-12-02 17:12:49,721 - INFO -   lr=1e-03 | epoch [15/100] | mean L1 loss: 0.067127
+2026-12-02 17:12:53,132 - INFO -   lr=1e-03 | epoch [16/100] | mean L1 loss: 0.064709
+2026-12-02 17:12:57,482 - INFO -   lr=1e-03 | epoch [17/100] | mean L1 loss: 0.063682
+2026-12-02 17:13:01,241 - INFO -   lr=1e-03 | epoch [18/100] | mean L1 loss: 0.061759
+2026-12-02 17:13:05,118 - INFO -   lr=1e-03 | epoch [19/100] | mean L1 loss: 0.060439
+2026-12-02 17:13:09,398 - INFO -   lr=1e-03 | epoch [20/100] | mean L1 loss: 0.059877
+2026-12-02 17:13:12,939 - INFO -   lr=1e-03 | epoch [21/100] | mean L1 loss: 0.059111
+2026-12-02 17:13:17,057 - INFO -   lr=1e-03 | epoch [22/100] | mean L1 loss: 0.058477
+2026-12-02 17:13:20,745 - INFO -   lr=1e-03 | epoch [23/100] | mean L1 loss: 0.057482
+2026-12-02 17:13:25,139 - INFO -   lr=1e-03 | epoch [24/100] | mean L1 loss: 0.057226
+2026-12-02 17:13:29,279 - INFO -   lr=1e-03 | epoch [25/100] | mean L1 loss: 0.056859
+2026-12-02 17:13:33,991 - INFO -   lr=1e-03 | epoch [26/100] | mean L1 loss: 0.056593
+2026-12-02 17:13:39,746 - INFO -   lr=1e-03 | epoch [27/100] | mean L1 loss: 0.058601
+2026-12-02 17:13:45,184 - INFO -   lr=1e-03 | epoch [28/100] | mean L1 loss: 0.056888
+2026-12-02 17:13:50,162 - INFO -   lr=1e-03 | epoch [29/100] | mean L1 loss: 0.056309
+2026-12-02 17:13:53,948 - INFO -   lr=1e-03 | epoch [30/100] | mean L1 loss: 0.055496
+2026-12-02 17:13:58,348 - INFO -   lr=1e-03 | epoch [31/100] | mean L1 loss: 0.055062
+2026-12-02 17:14:02,098 - INFO -   lr=1e-03 | epoch [32/100] | mean L1 loss: 0.054652
+2026-12-02 17:14:06,336 - INFO -   lr=1e-03 | epoch [33/100] | mean L1 loss: 0.054419
+2026-12-02 17:14:10,511 - INFO -   lr=1e-03 | epoch [34/100] | mean L1 loss: 0.054238
+2026-12-02 17:14:14,190 - INFO -   lr=1e-03 | epoch [35/100] | mean L1 loss: 0.053962
+2026-12-02 17:14:18,411 - INFO -   lr=1e-03 | epoch [36/100] | mean L1 loss: 0.053845
+2026-12-02 17:14:22,730 - INFO -   lr=1e-03 | epoch [37/100] | mean L1 loss: 0.053629
+2026-12-02 17:14:27,875 - INFO -   lr=1e-03 | epoch [38/100] | mean L1 loss: 0.053319
+2026-12-02 17:14:33,104 - INFO -   lr=1e-03 | epoch [39/100] | mean L1 loss: 0.053326
+2026-12-02 17:14:38,030 - INFO -   lr=1e-03 | epoch [40/100] | mean L1 loss: 0.053042
+2026-12-02 17:14:42,159 - INFO -   lr=1e-03 | epoch [41/100] | mean L1 loss: 0.052794
+2026-12-02 17:14:46,092 - INFO -   lr=1e-03 | epoch [42/100] | mean L1 loss: 0.052832
+2026-12-02 17:14:49,759 - INFO -   lr=1e-03 | epoch [43/100] | mean L1 loss: 0.052355
+2026-12-02 17:14:53,356 - INFO -   lr=1e-03 | epoch [44/100] | mean L1 loss: 0.052397
+2026-12-02 17:14:56,543 - INFO -   lr=1e-03 | epoch [45/100] | mean L1 loss: 0.052009
+2026-12-02 17:15:00,037 - INFO -   lr=1e-03 | epoch [46/100] | mean L1 loss: 0.051762
+2026-12-02 17:15:04,936 - INFO -   lr=1e-03 | epoch [47/100] | mean L1 loss: 0.052227
+2026-12-02 17:15:10,220 - INFO -   lr=1e-03 | epoch [48/100] | mean L1 loss: 0.051521
+2026-12-02 17:15:15,011 - INFO -   lr=1e-03 | epoch [49/100] | mean L1 loss: 0.051313
+2026-12-02 17:15:19,705 - INFO -   lr=1e-03 | epoch [50/100] | mean L1 loss: 0.051280
+2026-12-02 17:15:23,271 - INFO -   lr=1e-03 | epoch [51/100] | mean L1 loss: 0.051397
+2026-12-02 17:15:28,192 - INFO -   lr=1e-03 | epoch [52/100] | mean L1 loss: 0.052129
+2026-12-02 17:15:31,260 - INFO -   lr=1e-03 | epoch [53/100] | mean L1 loss: 0.063737
+2026-12-02 17:15:34,913 - INFO -   lr=1e-03 | epoch [54/100] | mean L1 loss: 0.062876
+2026-12-02 17:15:38,855 - INFO -   lr=1e-03 | epoch [55/100] | mean L1 loss: 0.058532
+2026-12-02 17:15:43,776 - INFO -   lr=1e-03 | epoch [56/100] | mean L1 loss: 0.056744
+2026-12-02 17:15:49,321 - INFO -   lr=1e-03 | epoch [57/100] | mean L1 loss: 0.055035
+2026-12-02 17:15:55,077 - INFO -   lr=1e-03 | epoch [58/100] | mean L1 loss: 0.051772
+2026-12-02 17:15:59,630 - INFO -   lr=1e-03 | epoch [59/100] | mean L1 loss: 0.051431
+2026-12-02 17:16:03,987 - INFO -   lr=1e-03 | epoch [60/100] | mean L1 loss: 0.050998
+2026-12-02 17:16:08,504 - INFO -   lr=1e-03 | epoch [61/100] | mean L1 loss: 0.050331
+2026-12-02 17:16:13,062 - INFO -   lr=1e-03 | epoch [62/100] | mean L1 loss: 0.049920
+2026-12-02 17:16:17,508 - INFO -   lr=1e-03 | epoch [63/100] | mean L1 loss: 0.049135
+2026-12-02 17:16:22,142 - INFO -   lr=1e-03 | epoch [64/100] | mean L1 loss: 0.048465
+2026-12-02 17:16:26,788 - INFO -   lr=1e-03 | epoch [65/100] | mean L1 loss: 0.047906
+2026-12-02 17:16:31,569 - INFO -   lr=1e-03 | epoch [66/100] | mean L1 loss: 0.047623
+2026-12-02 17:16:36,080 - INFO -   lr=1e-03 | epoch [67/100] | mean L1 loss: 0.047280
+2026-12-02 17:16:39,197 - INFO -   lr=1e-03 | epoch [68/100] | mean L1 loss: 0.046885
+2026-12-02 17:16:43,097 - INFO -   lr=1e-03 | epoch [69/100] | mean L1 loss: 0.046509
+2026-12-02 17:16:45,768 - INFO -   lr=1e-03 | epoch [70/100] | mean L1 loss: 0.046349
+2026-12-02 17:16:49,575 - INFO -   lr=1e-03 | epoch [71/100] | mean L1 loss: 0.045876
+2026-12-02 17:16:53,085 - INFO -   lr=1e-03 | epoch [72/100] | mean L1 loss: 0.045907
+2026-12-02 17:16:56,343 - INFO -   lr=1e-03 | epoch [73/100] | mean L1 loss: 0.046508
+2026-12-02 17:17:00,665 - INFO -   lr=1e-03 | epoch [74/100] | mean L1 loss: 0.050174
+2026-12-02 17:17:04,666 - INFO -   lr=1e-03 | epoch [75/100] | mean L1 loss: 0.049855
+2026-12-02 17:17:08,701 - INFO -   lr=1e-03 | epoch [76/100] | mean L1 loss: 0.048382
+2026-12-02 17:17:12,489 - INFO -   lr=1e-03 | epoch [77/100] | mean L1 loss: 0.047206
+2026-12-02 17:17:16,849 - INFO -   lr=1e-03 | epoch [78/100] | mean L1 loss: 0.045979
+2026-12-02 17:17:20,934 - INFO -   lr=1e-03 | epoch [79/100] | mean L1 loss: 0.044010
+2026-12-02 17:17:24,609 - INFO -   lr=1e-03 | epoch [80/100] | mean L1 loss: 0.040988
+2026-12-02 17:17:29,020 - INFO -   lr=1e-03 | epoch [81/100] | mean L1 loss: 0.038674
+2026-12-02 17:17:33,555 - INFO -   lr=1e-03 | epoch [82/100] | mean L1 loss: 0.036461
+2026-12-02 17:17:38,140 - INFO -   lr=1e-03 | epoch [83/100] | mean L1 loss: 0.034313
+2026-12-02 17:17:42,767 - INFO -   lr=1e-03 | epoch [84/100] | mean L1 loss: 0.032611
+2026-12-02 17:17:46,974 - INFO -   lr=1e-03 | epoch [85/100] | mean L1 loss: 0.031803
+2026-12-02 17:17:51,296 - INFO -   lr=1e-03 | epoch [86/100] | mean L1 loss: 0.031628
+2026-12-02 17:17:55,429 - INFO -   lr=1e-03 | epoch [87/100] | mean L1 loss: 0.030463
+2026-12-02 17:17:58,837 - INFO -   lr=1e-03 | epoch [88/100] | mean L1 loss: 0.027364
+2026-12-02 17:18:02,385 - INFO -   lr=1e-03 | epoch [89/100] | mean L1 loss: 0.031487
+2026-12-02 17:18:05,830 - INFO -   lr=1e-03 | epoch [90/100] | mean L1 loss: 0.033602
+2026-12-02 17:18:09,963 - INFO -   lr=1e-03 | epoch [91/100] | mean L1 loss: 0.034986
+2026-12-02 17:18:14,241 - INFO -   lr=1e-03 | epoch [92/100] | mean L1 loss: 0.037078
+2026-12-02 17:18:19,112 - INFO -   lr=1e-03 | epoch [93/100] | mean L1 loss: 0.033641
+2026-12-02 17:18:23,296 - INFO -   lr=1e-03 | epoch [94/100] | mean L1 loss: 0.031875
+2026-12-02 17:18:27,349 - INFO -   lr=1e-03 | epoch [95/100] | mean L1 loss: 0.029000
+2026-12-02 17:18:31,367 - INFO -   lr=1e-03 | epoch [96/100] | mean L1 loss: 0.027578
+2026-12-02 17:18:35,436 - INFO -   lr=1e-03 | epoch [97/100] | mean L1 loss: 0.027010
+2026-12-02 17:18:39,416 - INFO -   lr=1e-03 | epoch [98/100] | mean L1 loss: 0.023785
+2026-12-02 17:18:43,391 - INFO -   lr=1e-03 | epoch [99/100] | mean L1 loss: 0.022230
+2026-12-02 17:18:47,188 - INFO -   lr=1e-03 | epoch [100/100] | mean L1 loss: 0.021409
+2026-12-02 17:18:47,189 - INFO - Final-epoch mean L1 loss with learning rate 1e-03: 0.021409
+2026-12-02 17:18:47,189 - INFO - Elapsed time to train with learning rate 1e-03: 416.34 seconds
+2026-12-02 17:18:47,598 - INFO - Saved loss-vs-epoch plot to C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\plots\loss_vs_epoch.png
+2026-12-02 17:18:47,600 - INFO - --------------------------------
+2026-12-02 17:18:47,600 - INFO - Starting testing: writing original/reconstructed frame pairs to FITS
+2026-12-02 17:18:53,014 - INFO - Test L1 loss with learning rate 1e-03: mean 0.020506, std 0.004186, min 0.012451, max 0.034820
+2026-12-02 17:18:53,015 - INFO - Wrote 194 frame pairs to C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\reconstructions\lr_1e-03
+2026-12-02 17:18:53,015 - INFO - Elapsed time to test with learning rate 1e-03: 5.41 seconds
+2026-12-02 17:18:53,131 - INFO - DIAGNOSTIC (residual power spectrum, lr=1e-03): residual power / image power, by scale, on the test frames (near 0 = reproduced well; near 1 or above = missed)
+2026-12-02 17:18:53,132 - INFO -   large scales (< 1/6 cycles/pixel)    0.000
+2026-12-02 17:18:53,132 - INFO -   medium scales                        0.084
+2026-12-02 17:18:53,133 - INFO -   fine detail (> 1/3 cycles/pixel)     0.303
+2026-12-02 17:18:53,596 - INFO -   Saved plot to C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\plots\diag_residual_spectrum_lr_1e-03.png
+2026-12-02 17:18:57,293 - INFO - --------------------------------
+2026-12-02 17:18:57,293 - INFO - Job done! Check the log file at C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\logs\benchmark_20261202_171150.log

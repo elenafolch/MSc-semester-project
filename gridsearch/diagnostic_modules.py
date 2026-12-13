@@ -100,3 +100,80 @@ def plot_update_ratios(ratio_history, learning_rate, out_path):
 
     fig.savefig(out_path, dpi=150, bbox_inches='tight')
     plt.close(fig)
+
+
+
+
+#frequency spectrum diagnostic 
+
+
+# plot colours
+COLOR_BLUE = '#257de0'
+COLOR_ORANGE = '#f47230'
+COLOR_GRAY = '#c8c8c8'
+COLOR_TEXT_SECONDARY = '#666666'
+
+def radial_power_spectrum(images):
+    '''
+    Average power spectrum of a set of 2D images, averaged over rings of equal
+    spatial frequency (so it becomes a 1D curve: power vs. frequency).
+
+    INPUTS:
+    - images (array): Shape (n_images, H, W)
+
+    OUTPUTS:
+    - frequencies (array): Centre of each frequency ring, in cycles per pixel (0 to 0.5)
+    - power (array): Mean power in each ring
+    '''
+
+    n_y, n_x = images.shape[-2:]
+    power_2d = np.mean(np.abs(np.fft.fftshift(np.fft.fft2(images), axes=(-2, -1))) ** 2, axis=0)
+
+    fy = np.fft.fftshift(np.fft.fftfreq(n_y))
+    fx = np.fft.fftshift(np.fft.fftfreq(n_x))
+    radius = np.hypot(*np.meshgrid(fx, fy))
+
+    # rings one frequency step wide, out to 0.5 cycles/pixel (the finest scale an image can hold)
+    edges = np.arange(0, 0.5 + 1 / n_y, 1 / n_y)
+    ring = np.digitize(radius.ravel(), edges) - 1
+    keep = ring < len(edges) - 1
+    total = np.bincount(ring[keep], weights=power_2d.ravel()[keep], minlength=len(edges) - 1)
+    count = np.bincount(ring[keep], minlength=len(edges) - 1)
+
+    frequencies = (edges[:-1] + edges[1:]) / 2
+    return frequencies, total / np.maximum(count, 1)
+
+
+def plot_residual_spectrum(frequencies, image_power, residual_power, learning_rate, out_path):
+    '''
+    Plot the power spectrum of the original images and of the residuals
+    (reconstruction - original) on the same axes.
+
+    INPUTS:
+    - frequencies (array): Spatial frequencies, cycles per pixel
+    - image_power (array): Power spectrum of the original images
+    - residual_power (array): Power spectrum of the residuals
+    - learning_rate (float): The learning rate (for the title)
+    - out_path (str or Path): Where to save the image
+
+    OUTPUTS:
+    - None (the figure is written to out_path)
+    '''
+
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    ax.semilogy(frequencies, image_power, color=COLOR_BLUE, lw=2, label='original images')
+    ax.semilogy(frequencies, residual_power, color=COLOR_ORANGE, lw=2, label='residuals (reconstruction − original)')
+    ax.axvline(0.5, color=COLOR_TEXT_SECONDARY, lw=1, ls='--')
+    ax.text(0.49, ax.get_ylim()[1], 'finest possible scale\n(checkerboard artifacts show up here)',
+            ha='right', va='top', fontsize=7, color=COLOR_TEXT_SECONDARY)
+
+    ax.set_xlabel('spatial frequency (cycles per pixel)   ← large scales  |  fine detail →')
+    ax.set_ylabel('power')
+    ax.spines[['top', 'right']].set_visible(False)
+    ax.legend(loc='lower left', frameon=False, fontsize=8)
+    ax.set_title(f'Which scales does the reconstruction get wrong? (learning rate {learning_rate:.0e})\n'
+                 'where the orange curve comes close to the blue one, the model is missing detail at that scale',
+                 fontsize=10)
+
+    fig.savefig(out_path, dpi=150, bbox_inches='tight')
+    plt.close(fig)

@@ -1,0 +1,114 @@
+2026-12-03 12:48:24,115 - INFO - --------------------------------
+2026-12-03 12:48:24,116 - INFO - Starting autoencoder benchmarking run
+2026-12-03 12:48:24,116 - INFO - Log file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\logs\benchmark_20261203_124824.log
+2026-12-03 12:48:24,116 - INFO - Python 3.13.5, torch 2.14.0+cu126, numpy 2.5.4
+2026-12-03 12:48:24,116 - INFO - Reading config file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\benchmarking_config.ini
+2026-12-03 12:48:24,117 - INFO - Config:
+2026-12-03 12:48:24,118 - INFO -   [data]
+2026-12-03 12:48:24,118 - INFO -     - input_dir: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\simulated_images_varied_OPD_1000
+2026-12-03 12:48:24,118 - INFO -     - output_dir: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\reconstructions
+2026-12-03 12:48:24,118 - INFO -     - fyi_plot_dir: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\plots
+2026-12-03 12:48:24,118 - INFO -     - N: 966
+2026-12-03 12:48:24,118 - INFO -     - training_frac: 0.8
+2026-12-03 12:48:24,118 - INFO -     - log_scaling: True
+2026-12-03 12:48:24,119 - INFO -   [training]
+2026-12-03 12:48:24,119 - INFO -     - learning_rates: [1.0]
+2026-12-03 12:48:24,119 - INFO -     - batch_size: 200
+2026-12-03 12:48:24,119 - INFO -     - training_epochs: 5
+2026-12-03 12:48:24,119 - INFO -     - optimizer: AdamW
+2026-12-03 12:48:24,119 - INFO -     - weight_decay: 0.01
+2026-12-03 12:48:24,119 - INFO -     - loss: L1
+2026-12-03 12:48:24,119 - INFO -     - device: auto
+2026-12-03 12:48:24,119 - INFO -   [layer_lrs]
+2026-12-03 12:48:24,119 - INFO -     - conv1: 0.001
+2026-12-03 12:48:24,120 - INFO -     - output: 0.001
+2026-12-03 12:48:24,120 - INFO -   [model]
+2026-12-03 12:48:24,120 - INFO -     - in_channels: 1
+2026-12-03 12:48:24,120 - INFO -     - encoder_channels: [16, 32, 64, 128]
+2026-12-03 12:48:24,120 - INFO -     - decoder_channels: [176, 136, 56, 24]
+2026-12-03 12:48:24,120 - INFO -     - bottleneck_channels: 256
+2026-12-03 12:48:24,120 - INFO -   [diagnostics]
+2026-12-03 12:48:24,120 - INFO -     - update_ratio: True
+2026-12-03 12:48:24,120 - INFO -     - activation_rank: True
+2026-12-03 12:48:24,120 - INFO -     - residual_spectrum: True
+2026-12-03 12:48:24,120 - INFO - Derived values:
+2026-12-03 12:48:24,121 - INFO -   - n_training: 772
+2026-12-03 12:48:24,121 - INFO -   - n_test: 194
+2026-12-03 12:48:24,121 - INFO -   - device in use: cpu
+2026-12-03 12:48:24,121 - INFO - Finished reading in the config values.
+2026-12-03 12:48:24,127 - INFO - Found 966 FITS frames in C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\simulated_images_varied_OPD_1000
+2026-12-03 12:48:24,127 - INFO - Training on 772 frames, testing on 194 frames
+2026-12-03 12:48:24,128 - INFO - Test frame indices: [1, 7, 11, 26, 29, 30, 32, 48, 49, 50, 65, 67, 71, 72, 74, 76, 77, 78, 79, 87, 92, 95, 96, 105, 106, 111, 112, 116, 124, 141, 150, 151, 154, 158, 164, 166, 167, 170, 180, 185, 188, 189, 192, 195, 201, 208, 213, 217, 228, 229, 236, 247, 248, 255, 263, 275, 277, 279, 284, 293, 295, 304, 309, 310, 311, 314, 317, 321, 322, 326, 334, 336, 343, 349, 350, 363, 364, 368, 375, 380, 387, 394, 396, 397, 399, 400, 405, 411, 412, 413, 415, 424, 427, 429, 434, 439, 456, 457, 460, 463, 464, 468, 473, 479, 480, 483, 488, 501, 505, 513, 514, 517, 519, 522, 524, 528, 549, 565, 566, 567, 572, 577, 583, 598, 602, 604, 605, 607, 615, 616, 633, 638, 639, 640, 648, 650, 653, 656, 662, 667, 671, 674, 685, 694, 699, 702, 706, 713, 714, 727, 732, 737, 740, 742, 744, 746, 757, 765, 769, 776, 777, 781, 782, 785, 788, 790, 791, 797, 804, 809, 811, 816, 821, 835, 846, 871, 872, 881, 884, 890, 894, 898, 905, 921, 924, 925, 927, 931, 934, 942, 945, 947, 949, 953]
+2026-12-03 12:48:24,147 - INFO - Example frame shape: (60, 60), value range after scaling: [0.000, 1.000]
+2026-12-03 12:48:24,163 - INFO - ================ MODEL ARCHITECTURE ================
+2026-12-03 12:48:24,164 - INFO - Model class: modules_autoencoder.autoenc
+2026-12-03 12:48:24,164 - INFO - Summary: convolutional autoencoder (no skip connections)
+2026-12-03 12:48:24,164 - INFO -   - Encoder: 4 blocks of [Conv2d(k=3, stride=2, pad=1) + ReLU], channels 1 -> 16 -> 32 -> 64 -> 128; each block halves the image size
+2026-12-03 12:48:24,164 - INFO -   - Bottleneck (latent): [Conv2d(k=3, stride=2, pad=1) + ReLU], channels 128 -> 256
+2026-12-03 12:48:24,164 - INFO -   - Decoder: 4 blocks of [ConvTranspose2d(k=3, stride=2, pad=1, out_pad=1) + ReLU], channels 256 -> 176 -> 136 -> 56 -> 24; each block doubles the image size
+2026-12-03 12:48:24,165 - INFO -   - Output: ConvTranspose2d(24 -> 1, k=3, stride=2, pad=3, out_pad=1) + Sigmoid, so outputs lie in [0, 1]
+2026-12-03 12:48:24,165 - INFO - PyTorch module tree:
+2026-12-03 12:48:24,165 - INFO -   autoenc(
+2026-12-03 12:48:24,165 - INFO -     (conv1): ConvBlock(
+2026-12-03 12:48:24,165 - INFO -       (conv): Conv2d(1, 16, kernel_size=(4, 4), stride=(2, 2), padding=(3, 3))
+2026-12-03 12:48:24,166 - INFO -       (gn): GroupNorm(8, 16, eps=1e-05, affine=True, bias=True)
+2026-12-03 12:48:24,166 - INFO -     )
+2026-12-03 12:48:24,166 - INFO -     (conv2): ConvBlock(
+2026-12-03 12:48:24,166 - INFO -       (conv): Conv2d(16, 32, kernel_size=(4, 4), stride=(2, 2), padding=(3, 3))
+2026-12-03 12:48:24,166 - INFO -       (gn): GroupNorm(8, 32, eps=1e-05, affine=True, bias=True)
+2026-12-03 12:48:24,167 - INFO -     )
+2026-12-03 12:48:24,167 - INFO -     (conv3): ConvBlock(
+2026-12-03 12:48:24,167 - INFO -       (conv): Conv2d(32, 64, kernel_size=(4, 4), stride=(2, 2), padding=(3, 3))
+2026-12-03 12:48:24,167 - INFO -       (gn): GroupNorm(8, 64, eps=1e-05, affine=True, bias=True)
+2026-12-03 12:48:24,167 - INFO -     )
+2026-12-03 12:48:24,167 - INFO -     (conv4): ConvBlock(
+2026-12-03 12:48:24,167 - INFO -       (conv): Conv2d(64, 128, kernel_size=(4, 4), stride=(2, 2), padding=(3, 3))
+2026-12-03 12:48:24,167 - INFO -       (gn): GroupNorm(8, 128, eps=1e-05, affine=True, bias=True)
+2026-12-03 12:48:24,168 - INFO -     )
+2026-12-03 12:48:24,168 - INFO -     (bottleneck): Sequential(
+2026-12-03 12:48:24,168 - INFO -       (0): Conv2d(128, 256, kernel_size=(4, 4), stride=(2, 2), padding=(3, 3))
+2026-12-03 12:48:24,168 - INFO -       (1): GroupNorm(8, 256, eps=1e-05, affine=True, bias=True)
+2026-12-03 12:48:24,168 - INFO -       (2): ReLU()
+2026-12-03 12:48:24,168 - INFO -     )
+2026-12-03 12:48:24,169 - INFO -     (convT1): ConvTBlock(
+2026-12-03 12:48:24,169 - INFO -       (convT): ConvTranspose2d(256, 176, kernel_size=(4, 4), stride=(2, 2), padding=(3, 3), output_padding=(1, 1))
+2026-12-03 12:48:24,169 - INFO -       (gn): GroupNorm(8, 176, eps=1e-05, affine=True, bias=True)
+2026-12-03 12:48:24,169 - INFO -     )
+2026-12-03 12:48:24,169 - INFO -     (convT2): ConvTBlock(
+2026-12-03 12:48:24,169 - INFO -       (convT): ConvTranspose2d(176, 136, kernel_size=(4, 4), stride=(2, 2), padding=(3, 3), output_padding=(1, 1))
+2026-12-03 12:48:24,170 - INFO -       (gn): GroupNorm(8, 136, eps=1e-05, affine=True, bias=True)
+2026-12-03 12:48:24,170 - INFO -     )
+2026-12-03 12:48:24,170 - INFO -     (convT3): ConvTBlock(
+2026-12-03 12:48:24,170 - INFO -       (convT): ConvTranspose2d(136, 56, kernel_size=(4, 4), stride=(2, 2), padding=(3, 3), output_padding=(1, 1))
+2026-12-03 12:48:24,170 - INFO -       (gn): GroupNorm(8, 56, eps=1e-05, affine=True, bias=True)
+2026-12-03 12:48:24,171 - INFO -     )
+2026-12-03 12:48:24,171 - INFO -     (convT4): ConvTBlock(
+2026-12-03 12:48:24,171 - INFO -       (convT): ConvTranspose2d(56, 24, kernel_size=(4, 4), stride=(2, 2), padding=(3, 3), output_padding=(1, 1))
+2026-12-03 12:48:24,171 - INFO -       (gn): GroupNorm(8, 24, eps=1e-05, affine=True, bias=True)
+2026-12-03 12:48:24,171 - INFO -     )
+2026-12-03 12:48:24,171 - INFO -     (output): ConvTranspose2d(24, 1, kernel_size=(2, 2), stride=(2, 2), padding=(5, 5))
+2026-12-03 12:48:24,171 - INFO -   )
+2026-12-03 12:48:24,190 - INFO - Layer-by-layer shapes (batch, channels, height, width):
+2026-12-03 12:48:24,191 - INFO -   layer        type             output shape                 params
+2026-12-03 12:48:24,191 - INFO -   input        -                (1, 1, 60, 60)                    -
+2026-12-03 12:48:24,191 - INFO -   conv1        ConvBlock        (1, 16, 32, 32)                 304
+2026-12-03 12:48:24,191 - INFO -   conv2        ConvBlock        (1, 32, 18, 18)               8,288
+2026-12-03 12:48:24,192 - INFO -   conv3        ConvBlock        (1, 64, 11, 11)              32,960
+2026-12-03 12:48:24,192 - INFO -   conv4        ConvBlock        (1, 128, 7, 7)              131,456
+2026-12-03 12:48:24,192 - INFO -   bottleneck   Sequential       (1, 256, 5, 5)              525,056
+2026-12-03 12:48:24,192 - INFO -   convT1       ConvTBlock       (1, 176, 7, 7)              721,424
+2026-12-03 12:48:24,192 - INFO -   convT2       ConvTBlock       (1, 136, 11, 11)            383,384
+2026-12-03 12:48:24,193 - INFO -   convT3       ConvTBlock       (1, 56, 19, 19)             122,024
+2026-12-03 12:48:24,193 - INFO -   convT4       ConvTBlock       (1, 24, 35, 35)              21,576
+2026-12-03 12:48:24,193 - INFO -   output       ConvTranspose2d  (1, 1, 60, 60)                   97
+2026-12-03 12:48:24,193 - INFO -   (the "output" layer shape is before the final Sigmoid)
+2026-12-03 12:48:24,193 - INFO - Latent representation shape: (1, 256, 5, 5) (6,400 values per image, vs 3,600 input pixels)
+2026-12-03 12:48:24,193 - INFO - Reconstruction shape: (1, 1, 60, 60)
+2026-12-03 12:48:24,194 - INFO - Total parameters: 1,946,569 (trainable: 1,946,569)
+2026-12-03 12:48:24,194 - INFO - ====================================================
+2026-12-03 12:48:24,559 - INFO - Saved FYI architecture diagram to C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\benchmark\plots\autoencoder_architecture.png
+2026-12-03 12:48:24,559 - INFO - Loss: L1 (mean absolute error)
+2026-12-03 12:48:24,559 - INFO - Optimizer: AdamW (weight_decay=0.01)
+2026-12-03 12:48:24,559 - INFO - Finished setup; starting training.
+2026-12-03 12:48:24,559 - INFO - --------------------------------
+2026-12-03 12:48:24,559 - INFO - Training with learning rate 1e+00 (1/1)

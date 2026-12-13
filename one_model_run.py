@@ -67,7 +67,6 @@ loss = nn.L1Loss()
 #out_root = Path("/home/ipa/quanz/user_accounts/efolch/semproj/code/model_benchmark")
 out_root = Path(r"C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project")
 
-
 enc = args.encoder_layers
 lr = args.learning_rate
 batch_part = args.batch_part
@@ -192,7 +191,7 @@ with torch.no_grad():
         for m in range(enc):
              
              fits.writeto(latent_dir / f"img_{i}_latent_image_encoder_layer_{m}.fits", latent_reps[m].detach().numpy()[0, 30], hdr, overwrite=True)
-             fits.writeto(latent_dir / f"img_{i}_latent_image_decoder_layer_{m}..fits", latent_reps[m+enc].detach().numpy()[0, 30], hdr, overwrite=True)
+             fits.writeto(latent_dir / f"img_{i}_latent_image_decoder_layer_{m}.fits", latent_reps[m+enc].detach().numpy()[0, 30], hdr, overwrite=True)
         fits.writeto(latent_dir / f"img_{i}bottleneck_image.fits", bn_rep.detach().numpy()[0, 100], hdr, overwrite=True)
         
 logging.info(f"wrote {len(subset)} frame pairs to {conf_dir}")

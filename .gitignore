@@ -23,5 +23,9 @@ wheels/
 simulated_images_varied*/
 data/
 dataset/
+reconstructions*/
 
+
+#specific stuff
+dumpsterfire.ipynb
 

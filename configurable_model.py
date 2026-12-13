@@ -19,7 +19,6 @@ class ConfigureModel:
         self.n_encoder_layers = n_encoder_layers
 
 
-
 class configAutoenc(nn.Module):
     def __init__(self, in_channels, in_height, configuration: ConfigureModel):  #(1, 60, 60)
             super().__init__()
@@ -68,7 +67,8 @@ class configAutoenc(nn.Module):
                   feature_maps = decoded_feature_maps
                   decoded_feature_maps = decoded_feature_maps//2
 
-            self.output = nn.Sequential(nn.ConvTranspose2d(feature_maps, self.in_channels, kernel_size=2, stride=2, padding=5, dilation=1, output_padding=0))
+            self.output = nn.Sequential(nn.ConvTranspose2d(feature_maps, self.in_channels, kernel_size=2, stride=2, padding=5, dilation=1, output_padding=0)
+                                        )
 
 
     def forward(self, x):

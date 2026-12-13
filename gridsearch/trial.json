@@ -1,6 +1,6 @@
 {
   "fixed": {
-    "data_glob": "C:/Users/Elena/OneDrive - ETH Zurich/Dokumente/HS26/MSc semester project/simulated_images_varied_OPD_1000",
+    "data_glob": "C:/Users/Elena/OneDrive - ETH Zurich/Dokumente/HS26/MSc semester project/simulated_images_varied_tip_scale_0.001",
     "n_synthetic": 256,
     "training_frac": 0.8, 
     "val_frac": 0.2,
@@ -16,11 +16,10 @@
   },
   "grid": {
     "encoder_layers": [
-        4
+        5
     ],
     "layer_channels": [
-      [32, 64, 128, 256],
-      [8, 16, 32, 64] 
+      [32, 64, 128, 256, 512] 
     ],
     "base_channels": [
       4
@@ -29,7 +28,7 @@
       500
     ],
     "learning_rates": [
-      0.0003
+      0.0005
     ],
     "e0_learning_rates": [
         0.003

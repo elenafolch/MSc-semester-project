@@ -1,0 +1,5 @@
+2026-12-03 12:21:25,227 - INFO - --------------------------------
+2026-12-03 12:21:25,227 - INFO - Starting autoencoder benchmarking run
+2026-12-03 12:21:25,228 - INFO - Log file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\logs\benchmark_20261203_122125.log
+2026-12-03 12:21:25,228 - INFO - Python 3.13.5, torch 2.14.0+cu126, numpy 2.5.4
+2026-12-03 12:21:25,229 - INFO - Reading config file: C:\Users\Elena\OneDrive - ETH Zurich\Dokumente\HS26\MSc semester project\model_diagnostcs\benchmarking_config.ini

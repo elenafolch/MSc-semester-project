@@ -59,9 +59,11 @@ class modelo(nn.Module):
                   setattr(self, f"d{i}", decoder_layer)
                   input_maps = layer_channels[-i-1]
 
+
             self.output = nn.Sequential(nn.ConvTranspose2d(input_maps, in_channels, kernel_size=3, stride=2, padding=3, output_padding=1))
 
 
+            
     def forward(self, x):
             latent_reps = []
             for i in range(self.encoder_layers):
@@ -71,7 +73,7 @@ class modelo(nn.Module):
 
             bottleneck_rep = self.bottleneck(x)
             x = bottleneck_rep
-
+            
             for i in range(self.encoder_layers):
                               new_x = getattr(self, f"d{i}")(x)
                               latent_reps.append(new_x)

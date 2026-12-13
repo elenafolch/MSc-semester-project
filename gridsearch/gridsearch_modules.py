@@ -9,6 +9,7 @@ from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from astropy.io import fits
 import logging
+from tqdm import tqdm
 
 import numpy as np
 import torch
@@ -19,10 +20,8 @@ from torch.utils.data import DataLoader, Subset
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-# let Python find modules
-sys.path.insert(0, "/home/ipa/quanz/user_accounts/efolch/semproj/code/gridsearch")
 from gridsearchable_model import FizeauDataset, modelo
-from diagnostic_modules import snapshot_weights, update_to_weight_ratios, update_ratio_verdict, plot_update_ratios
+from diagnostic_modules import snapshot_weights, update_to_weight_ratios, update_ratio_verdict, plot_update_ratios, radial_power_spectrum, plot_residual_spectrum
 
 
 
@@ -54,7 +53,7 @@ def run_job(job_id, params, config):
     # each job gets its own folder, e.g. sweep_results/job_000
     job_dir = Path(config["fixed"]["out_root"]) / f"job_{job_id:03d}"
     reconstruction_dir = job_dir / f"reconstructions_job{job_id}"
-    plot_dir = job_dir / "plots"
+    plot_dir = Path(config["fixed"]["out_root"]) / "plots" / f"job{job_id}"
     job_dir.mkdir(parents=True, exist_ok=True)
     reconstruction_dir.mkdir(parents=True, exist_ok=True)
     plot_dir.mkdir(parents=True, exist_ok=True)
@@ -95,6 +94,7 @@ def run_job(job_id, params, config):
     # train
     train_loss = []
     for epoch in range(config["fixed"]["epochs"]):
+        logging.info(f"started training epoch {epoch}")
         model.train()
 
         epoch_ratios = {name: [] for name in ratio_history}
@@ -131,6 +131,8 @@ def run_job(job_id, params, config):
     # evaluate on the held-out frames
     model.eval()
     test_losses = []
+    test_originals = []
+    test_reconstructions = []
     with torch.no_grad():
         for i, testdata in enumerate(test_loader.dataset):
             img, opd, tip, tilt = testdata
@@ -138,6 +140,8 @@ def run_job(job_id, params, config):
             img = img.to(device)
             reconstructed, bottleneck, latent_reps = model(img)
             test_losses.append(loss_fn(reconstructed, img).item())
+            test_originals.append(img.detach().numpy()[0])
+            test_reconstructions.append(reconstructed.detach().numpy()[0])
 
             hdr = fits.Header()
             hdr["OPD"] = float(opd)
@@ -148,7 +152,26 @@ def run_job(job_id, params, config):
             fits.writeto(reconstruction_dir / f"{i}original.fits", img.detach().numpy()[0], hdr, overwrite=True)
             fits.writeto(reconstruction_dir / f"{i}_reconstructed.fits", reconstructed.detach().numpy()[0], hdr, overwrite=True)
 
-        print(f"wrote {len(test_loader.dataset)} frame pairs to {reconstruction_dir}")
+
+    originals = np.array(test_originals)
+    residuals = np.array(test_reconstructions) - originals
+    frequencies, image_power = radial_power_spectrum(originals)
+    _, residual_power = radial_power_spectrum(residuals)
+    logging.info(f'DIAGNOSTIC (residual power spectrum, lr={params["learning_rates"]:.0e}): '
+                    'residual power / image power, by scale, on the test frames '
+                    '(near 0 = reproduced well; near 1 or above = missed)')
+    for band, (f_lo, f_hi) in {'large scales (< 1/6 cycles/pixel)': (0, 1 / 6),
+                                'medium scales': (1 / 6, 1 / 3),
+                                'fine detail (> 1/3 cycles/pixel)': (1 / 3, 0.51)}.items():
+        in_band = (frequencies >= f_lo) & (frequencies < f_hi)
+        ratio = residual_power[in_band].sum() / (image_power[in_band].sum() + 1e-30)
+        logging.info(f'  {band:<36} {ratio:.3f}')
+    spectrum_plot = plot_dir / f'diag_residual_spectrum_lr_{params["learning_rates"]:.0e}_mixed_lrs.png'
+    plot_residual_spectrum(frequencies, image_power, residual_power, params["learning_rates"], spectrum_plot)
+    logging.info(f'  Saved plot to {spectrum_plot}')
+            
+
+    print(f"wrote {len(test_loader.dataset)} frame pairs to {reconstruction_dir}")
 
 
     test_loss = float(np.mean(test_losses))
