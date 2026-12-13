@@ -1,6 +1,6 @@
 {
   "fixed": {
-    "data_glob": "C:/Users/Elena/OneDrive - ETH Zurich/Dokumente/HS26/MSc semester project/simulated_images_varied_tip_scale_0.001",
+    "data_glob": "/home/ipa/quanz/user_accounts/efolch/semproj/code/gridsearch/datasets/simulated_images_varied_tip_scale_0.001",
     "n_synthetic": 256,
     "training_frac": 0.8, 
     "val_frac": 0.2,
@@ -8,7 +8,7 @@
     "log_scale": true,
     "epochs": 100,
     "seed": 0,
-    "out_root": "mwe_results",
+    "out_root": "gridsearch_tip_results",
     "n_workers": 3
   },
   "grid": {
