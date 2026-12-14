@@ -1,0 +1,578 @@
+[
+  {
+    "job_id": 7,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.021047372370958328,
+    "test_loss": 0.029764209285526727
+  },
+  {
+    "job_id": 5,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.02889854460954666,
+    "test_loss": 0.03291164228312708
+  },
+  {
+    "job_id": 9,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.02902865596115589,
+    "test_loss": 0.03387351783539229
+  },
+  {
+    "job_id": 4,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.031248057261109352,
+    "test_loss": 0.0345487672446379
+  },
+  {
+    "job_id": 15,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.02920174039900303,
+    "test_loss": 0.03459776995416304
+  },
+  {
+    "job_id": 1,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.020681843161582947,
+    "test_loss": 0.034943084672686475
+  },
+  {
+    "job_id": 13,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.023917552083730698,
+    "test_loss": 0.03495641398377976
+  },
+  {
+    "job_id": 21,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.03770066425204277,
+    "test_loss": 0.03510222303222364
+  },
+  {
+    "job_id": 17,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.04362226650118828,
+    "test_loss": 0.03568292740009614
+  },
+  {
+    "job_id": 8,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.03367301821708679,
+    "test_loss": 0.03619051907230076
+  },
+  {
+    "job_id": 3,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.02221069484949112,
+    "test_loss": 0.03628681480550944
+  },
+  {
+    "job_id": 23,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.037246037274599075,
+    "test_loss": 0.036439096582914464
+  },
+  {
+    "job_id": 12,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.043641503900289536,
+    "test_loss": 0.037353715029966775
+  },
+  {
+    "job_id": 14,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.03447984904050827,
+    "test_loss": 0.0373948971226589
+  },
+  {
+    "job_id": 19,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.04111959785223007,
+    "test_loss": 0.03786782700735242
+  },
+  {
+    "job_id": 16,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.03558393940329552,
+    "test_loss": 0.038158264771029723
+  },
+  {
+    "job_id": 2,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.032543376088142395,
+    "test_loss": 0.03890099698927865
+  },
+  {
+    "job_id": 11,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.023809170350432396,
+    "test_loss": 0.039010023883548545
+  },
+  {
+    "job_id": 27,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.047366369515657425,
+    "test_loss": 0.039592861193255405
+  },
+  {
+    "job_id": 20,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.03587409108877182,
+    "test_loss": 0.03960539634103206
+  },
+  {
+    "job_id": 31,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.0436268150806427,
+    "test_loss": 0.04025639989297485
+  },
+  {
+    "job_id": 0,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.03722067549824715,
+    "test_loss": 0.040757163942082605
+  },
+  {
+    "job_id": 18,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.04833148419857025,
+    "test_loss": 0.04279747652584937
+  },
+  {
+    "job_id": 26,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.037100374698638916,
+    "test_loss": 0.04641095574815475
+  },
+  {
+    "job_id": 29,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.048345353454351425,
+    "test_loss": 0.04733587649479434
+  },
+  {
+    "job_id": 30,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.036416031420230865,
+    "test_loss": 0.04839443365362153
+  },
+  {
+    "job_id": 6,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.04114087298512459,
+    "test_loss": 0.04858206501647608
+  },
+  {
+    "job_id": 10,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "n_params": 3135489,
+    "final_train_loss": 0.035508185625076294,
+    "test_loss": 0.0526153598888893
+  },
+  {
+    "job_id": 28,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.03843504562973976,
+    "test_loss": 0.05414238635135527
+  },
+  {
+    "job_id": 25,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.16667,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.054719001054763794,
+    "test_loss": 0.05585360534452087
+  },
+  {
+    "job_id": 24,
+    "learning_rate": 0.0003,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.05037388950586319,
+    "test_loss": 0.05992574474556529
+  },
+  {
+    "job_id": 22,
+    "learning_rate": 0.001,
+    "e0_learning_rate": 0.006,
+    "output_learning_rate": 0.006,
+    "batch_part": 0.25,
+    "epochs": 100,
+    "encoder_layers": 4,
+    "layer_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "n_params": 784385,
+    "final_train_loss": 0.03660638630390167,
+    "test_loss": 0.06145656103296066
+  }
+]
