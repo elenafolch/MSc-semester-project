@@ -25,6 +25,8 @@ data/
 dataset/
 reconstructions*/
 gridsearch/tip/
+gridsearch/gridsearch_results/
+gridsearch/mwe_results/
 
 
 #specific stuff

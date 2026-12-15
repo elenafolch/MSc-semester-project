@@ -1,6 +1,6 @@
 {
   "fixed": {
-    "data_glob": "/home/ipa/quanz/user_accounts/efolch/semproj/code/gridsearch/datasets/simulated_images_varied_tip_scale_0.005",
+    "data_glob": "/home/ipa/quanz/user_accounts/efolch/semproj/code/gridsearch/datasets/simulated_images_varied_tip_scale_0.0075",
     "n_synthetic": 256,
     "training_frac": 0.8, 
     "val_frac": 0.2,
@@ -8,7 +8,7 @@
     "log_scale": true,
     "epochs": 100,
     "seed": 0,
-    "out_root": "results/gridsearch_tip_scale_0.005_results",
+    "out_root": "results/gridsearch_tip_scale_0.0075_results",
     "n_workers": 3
   },
   "grid": {
@@ -31,8 +31,8 @@
         0.003
     ],
     "batch_part": [
-      0.05, 
-      0.25
+      0.025,
+      0.05
     ]
   }
 }
