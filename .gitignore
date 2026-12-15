@@ -24,6 +24,7 @@ simulated_images_varied*/
 data/
 dataset/
 reconstructions*/
+gridsearch/tip/
 
 
 #specific stuff

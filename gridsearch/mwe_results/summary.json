@@ -1,0 +1,21 @@
+[
+  {
+    "job_id": 0,
+    "learning_rate": 0.0005,
+    "e0_learning_rate": 0.003,
+    "output_learning_rate": 0.003,
+    "batch_part": 0.25,
+    "epochs": 5,
+    "encoder_layers": 5,
+    "layer_channels": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "n_params": 12574209,
+    "final_train_loss": 0.08923863619565964,
+    "test_loss": 0.08686205563112277
+  }
+]
