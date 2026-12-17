@@ -16,6 +16,7 @@ import torch
 import torch.nn as nn
 from torch import optim
 from torch.utils.data import DataLoader, Subset
+from torch.optim.lr_scheduler import LinearLR, CosineAnnealingLR, SequentialLR
 
 import matplotlib.pyplot as plt
 from pathlib import Path
@@ -49,7 +50,7 @@ def read_config(config_path):
     return config, jobs
 
 def run_job(job_id, params, config):
-
+    logging.basicConfig(level=logging.INFO, force=True)
     # each job gets its own folder, e.g. sweep_results/job_000
     job_dir = Path(config["fixed"]["out_root"]) / f"job_{job_id:03d}"
     reconstruction_dir = job_dir / f"reconstructions_job{job_id}"
@@ -86,7 +87,7 @@ def run_job(job_id, params, config):
     groups = [{'params': module.parameters(), 'lr': float(layer_lrs.get(name, params["learning_rates"]))}
               for name, module in model.named_children()]
     
-    optimizer = optim.AdamW(groups, lr=params["learning_rates"], weight_decay=1e-2)
+    optimizer = optim.AdamW(groups, lr=params["learning_rates"], weight_decay=params["weight_decay"])
 
     ratio_history = {name: [] for name, _ in model.named_children()}
     loss_fn = nn.L1Loss()
@@ -108,6 +109,7 @@ def run_job(job_id, params, config):
             loss.backward()
             weights_before = snapshot_weights(model)
             optimizer.step()
+
             for name, ratio in update_to_weight_ratios(model, weights_before).items():
                                 epoch_ratios[name].append(ratio)
 
@@ -183,6 +185,7 @@ def run_job(job_id, params, config):
         "learning_rate": params["learning_rates"],
         "e0_learning_rate": params["e0_learning_rates"],
         "output_learning_rate": params["output_learning_rates"],
+        "weight_decay": params["weight_decay"],
         "batch_part": params["batch_part"],
         "epochs": config["fixed"]["epochs"],
         "encoder_layers": params["encoder_layers"],
