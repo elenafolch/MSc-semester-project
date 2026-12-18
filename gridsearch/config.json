@@ -6,7 +6,7 @@
     "val_frac": 0.2,
     "img_size": 32,
     "log_scale": true,
-    "epochs": 100,
+    "epochs": 1,
     "seed": 0,
     "out_root": "results/gridsearch_tilt_scale_0.001_results",
     "n_workers": 3
@@ -27,16 +27,13 @@
         0.003
     ],
     "output_learning_rates": [
-        0.0015,
-        0.003
+        0.0015
     ],
     "weight_decay": [
-      0.01, 
-      0.05
+      0.01
     ],
     "batch_part": [
-      0.025,
-      0.05
+      0.025
     ]
   }
 }
