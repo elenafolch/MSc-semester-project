@@ -94,6 +94,8 @@ def run_job(job_id, params, config):
 
     # train
     train_loss = []
+    loss_increases = 0
+    patience = 5
     for epoch in range(config["fixed"]["epochs"]):
         logging.info(f"started training epoch {epoch}")
         model.train()
