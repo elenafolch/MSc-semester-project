@@ -64,6 +64,8 @@ def run_job(job_id, params, config):
     # read in the data
     files = sorted(glob.glob(os.path.join(config["fixed"]["data_glob"], "*.fits")))
     dataset = FizeauDataset(files, log=True)
+    clean_files = sorted(glob.glob(os.path.join(config["fixed"]["clean_images"], "*.fits")))
+    clean_dataset = FizeauDataset(clean_files, log=True)
 
     # split into training and test frames
     # (fixed seed, so that every job gets the same split and the jobs are comparable)
@@ -77,6 +79,7 @@ def run_job(job_id, params, config):
 
     train_loader = DataLoader(Subset(dataset, train_idxs), batch_size=batch_size, shuffle=True)
     test_loader = DataLoader(Subset(dataset, test_idxs), batch_size=1)
+    clean_loader = DataLoader(clean_dataset, batch_size=1)
 
     # set up the model
     torch.manual_seed(0)
@@ -94,8 +97,7 @@ def run_job(job_id, params, config):
 
     # train
     train_loss = []
-    loss_increases = 0
-    patience = 5
+    
     for epoch in range(config["fixed"]["epochs"]):
         logging.info(f"started training epoch {epoch}")
         model.train()
@@ -105,6 +107,9 @@ def run_job(job_id, params, config):
         for batch, _, _, _ in train_loader:
             batch = batch.to(device)
             reconstructed, _, _ = model(batch)
+            """target_img, _, _, _ = clean_loader.dataset[0]
+            target_img = torch.unsqueeze(target_img, dim=0)
+            target_img = target_img.expand_as(reconstructed)"""
             loss = loss_fn(reconstructed, batch)
 
             optimizer.zero_grad()
@@ -143,6 +148,8 @@ def run_job(job_id, params, config):
             img = torch.unsqueeze(img, dim=0)
             img = img.to(device)
             reconstructed, bottleneck, latent_reps = model(img)
+            """target_img, _, _, _ = clean_loader.dataset[0]
+            target_img = target_img.expand_as(reconstructed)"""
             test_losses.append(loss_fn(reconstructed, img).item())
             test_originals.append(img.detach().numpy()[0])
             test_reconstructions.append(reconstructed.detach().numpy()[0])
