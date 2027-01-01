@@ -160,7 +160,7 @@ def run_job(job_id, params, config):
             hdr["TILT"] = float(tilt)
             
     
-            fits.writeto(reconstruction_dir / f"{i}original.fits", img.detach().numpy()[0], hdr, overwrite=True)
+            fits.writeto(reconstruction_dir / f"{i}_original.fits", img.detach().numpy()[0], hdr, overwrite=True)
             fits.writeto(reconstruction_dir / f"{i}_reconstructed.fits", reconstructed.detach().numpy()[0], hdr, overwrite=True)
 
 

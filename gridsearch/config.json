@@ -1,6 +1,6 @@
 {
   "fixed": {
-    "data_glob": "/home/ipa/quanz/user_accounts/efolch/semproj/code/gridsearch/datasets/simulated_images_varied_OPD_scale_1e-7",
+    "data_glob": "/home/ipa/quanz/user_accounts/efolch/semproj/code/gridsearch/datasets/simulated_images_varied_tip_tilt_0.005_opd_1e-8",
     "clean_images":"/home/ipa/quanz/user_accounts/efolch/semproj/code/gridsearch/datasets/clean_images",
     "n_synthetic": 256,
     "training_frac": 0.8, 
@@ -9,7 +9,7 @@
     "log_scale": true,
     "epochs": 100,
     "seed": 0,
-    "out_root": "results/gridsearch_OPD_scale_1e-7_results_II",
+    "out_root": "results/batch_size_effect",
     "n_workers": 4
   },
   "grid": {
@@ -20,22 +20,22 @@
       [32, 64, 128, 256]
     ],
     "learning_rates": [
-      0.00015, 
       0.0003
     ],
     "e0_learning_rates": [
-        0.0015, 
-        0.003
-    ],
+        0.0015    ],
     "output_learning_rates": [
-        0.0015,
-        0.003
+        0.0015
     ],
     "weight_decay": [
       0.01
     ],
     "batch_part": [
-      0.0125
+      0.1, 
+      0.05, 
+      0.025, 
+      0.0125, 
+      0.00625
     ]
   }
 }

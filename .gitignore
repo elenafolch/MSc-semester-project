@@ -26,6 +26,7 @@ dataset/
 reconstructions*/
 gridsearch/tip/
 gridsearch/tilt/
+gridsearch/opd/
 gridsearch/gridsearch_results/
 gridsearch/mwe_results/
 
